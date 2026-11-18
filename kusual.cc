@@ -2550,10 +2550,13 @@ double my_tan(double arg){
       if (e._DOUBLE_val>=-1 && e._DOUBLE_val<=1){
 #ifdef _SOFTMATH_H
 	double d= std::giac_gnuwince_acos(e._DOUBLE_val);
+#elif defined TICE // (FlowCE: the CE toolchain's acos gives pi/2 for 0.5 and 0 for 0.9; atan is right)
+	const double x=e._DOUBLE_val;
+	double d= x<=-1?M_PI:2*std::atan(std::sqrt((1-x)/(1+x)));
 #else
 	double d=std::acos(e._DOUBLE_val);
 #endif
-	if (angle_radian(contextptr)) 
+	if (angle_radian(contextptr))
 	  return d;
 	else if(angle_degree(contextptr))
 	  return d*rad2deg_d;
